@@ -65,12 +65,17 @@ wezterm.on("update-right-status", function(window)
 	}))
 end)
 
+-- Machine-specific projects can also select the command for the dev layout.
+local ok, local_projects = pcall(require, "projects")
+if not ok then local_projects = {} end
+local startup_command = local_projects.startup_command or "claude"
+
 -- Named layouts (can be referenced by string in projects.lua)
 local layouts = {
 	-- Left half | top-right (2/3) / bottom-right split vertically (1/3)
 	dev = function(initial_pane, cwd)
 		local right = initial_pane:split({ direction = "Right", size = 0.5, cwd = cwd })
-		right:send_text("claude\n")
+		right:send_text(startup_command .. "\n")
 		local bottom_right = right:split({ direction = "Bottom", size = 0.34, cwd = cwd })
 		bottom_right:split({ direction = "Right", size = 0.5, cwd = cwd })
 	end,
@@ -178,7 +183,6 @@ end
 
 -- Project selector
 local function project_selector()
-	local ok, local_projects = pcall(require, "projects")
 	local projects = discover_workspaces(base_projects)
 	if ok then
 		for _, p in ipairs(discover_workspaces(local_projects)) do

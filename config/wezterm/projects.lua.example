@@ -13,7 +13,13 @@
 --   args  — (optional) command to run on launch
 --   setup — (optional) named layout string ("dev") or custom function(initial_pane, cwd)
 
+-- startup_command applies to all projects using setup = "dev", including base
+-- projects and discovered jj workspaces. It runs in the upper-right shell pane.
+-- Personal: "codex". Work: your full "claude --model ..." command.
+-- Omit it to keep the default "claude".
 return {
+	startup_command = "codex",
+
 	-- Simple project (cwd is the repo root):
 	-- {
 	-- 	id = "myproject",
