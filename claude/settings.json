@@ -1,5 +1,7 @@
 {
   "permissions": {
+    "allow": [
+    ],
     "deny": [
       "Bash(playwright*)",
       "Bash(npx playwright*)",
