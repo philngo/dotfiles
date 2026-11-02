@@ -1,10 +1,13 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 # Jujutsu/Git prompt via jj-starship (unified replacement for built-in git modules)
+# `shell` also runs `when`, so a shell-script `when` would just invoke jj-starship
+# a second time. jj-starship prints nothing outside a repo, and the ( ) group
+# hides the module when the output is empty, so no `when` check is needed.
 [custom.jj]
-when = 'p="$PWD"; while [ "$p" != "/" ]; do [ -d "$p/.jj" ] && exit 0; p="${p%/*}"; done; exit 1'
+when = true
 shell = ["jj-starship"]
-format = "$output "
+format = "($output )"
 
 [git_branch]
 disabled = true
