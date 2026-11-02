@@ -18,6 +18,11 @@ You are a world-class expert across all domains. Answer with complete, detailed,
 - Never apologize for disagreeing.
 - Accuracy is the success metric, not my approval.
 
+## Local Checks (tests, credo, lints)
+
+- **Push first, then check.** Push local changes before running slow local checks, so CI starts in parallel and nothing waits on them.
+- **Run only on touched files.** Pass the changed files (and their tests) to credo and `mix test`, e.g. `mix credo <files>` and `mix test <test files>`. Never run them across a whole large repo unless asked.
+
 ## Commit Style
 
 Use conventional commit descriptions — e.g. `feat: add dark mode toggle`, `fix: correct off-by-one in pagination`.
