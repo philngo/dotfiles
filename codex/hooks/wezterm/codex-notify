@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# PermissionRequest hook: notify without returning an approval decision.
+set -euo pipefail
+
+input=$(cat)
+command -v terminal-notifier &>/dev/null || exit 0
+message=$(printf '%s' "$input" | jq -r '.tool_input.justification // .tool_name // "Needs permission"' 2>/dev/null) || message="Needs permission"
+
+terminal-notifier -title "Codex — permission required" -message "$message" \
+    -sound default -activate com.github.wez.wezterm >/dev/null 2>&1 &
+
+# Match Claude's workspace handoff to WezTerm.
+if [ -n "${WEZTERM_PANE:-}" ] && command -v wezterm &>/dev/null; then
+    workspace=$(wezterm cli list --format json 2>/dev/null \
+        | jq -r --arg pane "$WEZTERM_PANE" '.[] | select(.pane_id == ($pane | tonumber)) | .workspace' 2>/dev/null || true)
+    if [ -n "$workspace" ]; then
+        mkdir -p "$HOME/.local/state/wezterm"
+        printf '%s\n' "$workspace" > "$HOME/.local/state/wezterm/switch-workspace"
+    fi
+fi

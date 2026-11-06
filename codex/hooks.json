@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.codex/hooks/codex-notify\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

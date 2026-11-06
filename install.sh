@@ -342,6 +342,15 @@ if module_enabled "ai"; then
         safe_link "$DOTFILES_DIR/codex/AGENTS.md" "$HOME/.codex/AGENTS.md" ".codex/AGENTS.md"
     fi
 
+    # Permission alerts use terminal-notifier and WezTerm's workspace handoff.
+    if module_enabled "wezterm"; then
+        mkdir -p "$HOME/.codex/hooks"
+        safe_link "$DOTFILES_DIR/codex/hooks/wezterm/codex-notify" \
+            "$HOME/.codex/hooks/codex-notify" ".codex/hooks/codex-notify"
+        safe_link "$DOTFILES_DIR/codex/hooks.json" "$HOME/.codex/hooks.json" ".codex/hooks.json"
+        echo "  In Codex, use /hooks to review and trust the permission notification hook."
+    fi
+
     # Symlink skills
     if [ -d "$DOTFILES_DIR/codex/skills" ]; then
         echo "Symlinking Codex skills..."
