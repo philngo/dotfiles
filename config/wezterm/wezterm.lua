@@ -235,18 +235,20 @@ local function project_selector()
 								break
 							end
 						end
+						-- Switch via the mux, not perform_action(..., pane): the callback's
+						-- `pane` is the selector overlay, which can already be gone ("pane id N
+						-- is not valid"), and that error aborted the callback before the
+						-- layout was applied, leaving a single-pane workspace.
 						if not exists then
-							local tab, initial_pane, _ = wezterm.mux.spawn_window({
+							local _, initial_pane, _ = wezterm.mux.spawn_window({
 								workspace = project.id,
 								cwd = project.cwd,
 							})
-							window:perform_action(act.SwitchToWorkspace({ name = project.id }), pane)
 							wezterm.time.call_after(0.1, function()
 								project.setup(initial_pane, project.cwd)
 							end)
-							return
 						end
-						window:perform_action(act.SwitchToWorkspace({ name = project.id }), pane)
+						wezterm.mux.set_active_workspace(project.id)
 					else
 						window:perform_action(
 							act.SwitchToWorkspace({
