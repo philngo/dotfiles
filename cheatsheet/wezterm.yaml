@@ -31,6 +31,23 @@ sections:
     entries:
       - key: "`Cmd-p`"
         desc: "Project selector (from projects.lua)"
+      - key: "close every pane in it"
+        desc: "Remove a workspace (no close-workspace key; it ends with its last pane)"
+      - key: "`wezterm cli list`"
+        desc: "List panes with workspace, window, tab, pane id, cwd"
+
+  - title: "Wezterm — Panes from shell / CLI"
+    entries:
+      - key: "`exit` / `Ctrl-d`"
+        desc: "Close pane by exiting its shell"
+      - key: "`wezterm cli kill-pane --pane-id N`"
+        desc: "Close pane N (ids from `wezterm cli list`)"
+      - key: "`wezterm cli split-pane --right` / `--bottom`"
+        desc: "Split current pane (`--percent N`, `--cwd DIR`)"
+      - key: "`wezterm cli activate-pane-direction Left`"
+        desc: "Focus neighbor pane (Left/Right/Up/Down)"
+      - key: "`wezterm cli zoom-pane --toggle`"
+        desc: "Toggle zoom on current pane"
 
   - title: "Wezterm — Copy Mode"
     entries:
