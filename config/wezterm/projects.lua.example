@@ -28,12 +28,25 @@ return {
 	-- 	setup = "dev",
 	-- },
 	--
-	-- Monorepo subdirectory (jj workspaces discovered via root):
+	-- Website monorepo (separate site workspaces, with jj discovery via root):
 	-- {
-	-- 	id = "myproject-api",
-	-- 	label = "My Project API",
-	-- 	root = os.getenv("HOME") .. "/dev/myproject",
-	-- 	cwd = os.getenv("HOME") .. "/dev/myproject/api",
+	-- 	id = "websites",
+	-- 	label = "Websites",
+	-- 	cwd = os.getenv("HOME") .. "/dev/01_projects/websites",
+	-- 	setup = "dev",
+	-- },
+	-- {
+	-- 	id = "philngo.com",
+	-- 	label = "philngo.com",
+	-- 	root = os.getenv("HOME") .. "/dev/01_projects/websites",
+	-- 	cwd = os.getenv("HOME") .. "/dev/01_projects/websites/apps/philngo.com",
+	-- 	setup = "dev",
+	-- },
+	-- {
+	-- 	id = "ngofam.com",
+	-- 	label = "ngofam.com",
+	-- 	root = os.getenv("HOME") .. "/dev/01_projects/websites",
+	-- 	cwd = os.getenv("HOME") .. "/dev/01_projects/websites/apps/ngofam.com",
 	-- 	setup = "dev",
 	-- },
 }
