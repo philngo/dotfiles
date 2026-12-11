@@ -1,12 +1,6 @@
 {
   "permissions": {
     "allow": [
-    ],
-    "deny": [
-      "Bash(playwright*)",
-      "Bash(npx playwright*)",
-      "Bash(npx --yes playwright*)",
-      "Bash(npx -y playwright*)"
     ]
   },
   "model": "opus",
@@ -33,6 +27,7 @@
     "typescript-lsp@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true
   },
+  "promptSuggestionEnabled": false,
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "autoMode": {
@@ -63,6 +58,5 @@
       "**Org-specific CLIs**: None configured — user's personal CLI usage includes jj (Jujutsu, used in place of git per ~/.claude/CLAUDE.md), plus jjs/gf/gs/gcm/grm/vb shell functions and yazi"
     ]
   },
-  "voiceEnabled": false,
-  "promptSuggestionEnabled": false
+  "voiceEnabled": false
 }
