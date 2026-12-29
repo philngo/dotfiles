@@ -100,6 +100,8 @@ for mod in "${display_order[@]}"; do
     [ -f "$yaml" ] || continue
     collect_yaml "$yaml" "$mod"
 done
+# Machine-specific entries (git-ignored), e.g. linked in by a private dotfiles repo
+[ -f "$CS_DIR/local.yaml" ] && collect_yaml "$CS_DIR/local.yaml" "local"
 
 # --- Filter and render ---
 

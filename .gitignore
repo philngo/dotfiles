@@ -4,6 +4,7 @@ home/.gitconfig.local
 config/wezterm/projects.lua
 modules.conf
 brew/local.Brewfile
+cheatsheet/local.yaml
 
 # Claude Code project settings
 .claude/
