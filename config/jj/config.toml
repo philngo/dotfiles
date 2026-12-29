@@ -24,7 +24,7 @@ sss = ["show", "--config", "ui.diff-formatter=:git", "--config", "ui.pager=delta
 f = ["git", "fetch"]
 p = ["git", "push"]
 bm = ["bookmark", "move", "--from", "trunk()", "--to", "@-"]
-ra = ["rebase", "-s", "roots(mine() ~ immutable())", "-d", "main"]
+ra = ["rebase", "-s", "roots(mine() ~ immutable())", "-o", "main"]
 ll = ["log", "-r", "descendants(ancestors(@) & mutable()) | trunk()"]
 
 [revsets]
